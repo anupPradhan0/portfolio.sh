@@ -23,9 +23,10 @@ export const projects: Project[] = [
   {
     name: "OpenPing",
     description:
-      "OpenPing is a WhatsApp messaging platform built on the official Meta WhatsApp Business Cloud API, providing businesses with a centralized dashboard to manage contacts, message templates, and automated WhatsApp communication.",
+      "OpenPing is a WhatsApp messaging platform built on the official Meta WhatsApp Business Cloud API, providing businesses with a centralized dashboard to manage contacts, message templates, and automated WhatsApp communication. Live at openping.in with 3 paying clients and more being onboarded.",
     imageUrl: "/images/openping-project.png",
     liveUrl: "https://openping.in",
+    githubUrl: "https://github.com/Ruki111/OpenPing",
     tech: [
       "WhatsApp Cloud API",
       "Broadcasts",
@@ -350,7 +351,8 @@ export const experienceCompanies: ExperienceCompany[] = [
         end: OPEN_SOURCE_END,
         ongoing: true,
         bullets: [
-          "PipesHub: Contributing to the open-source enterprise context layer for permissioned search, RAG, MCP, and agentic workplace AI workflows.",
+          "PipesHub: 20+ merged PRs to the open-source enterprise context layer (permissioned search, RAG, MCP) — Zendesk and Cloudflare R2 connectors, bulk CSV/Excel user invites, async email over the message broker, and Helm/Kubernetes deploys.",
+          "PipesHub reliability: Fixed indexing data-loss bugs (identical-file overwrites, skipped embedding batches, endless image requeues), Kafka offset/lease commits, and auth/permission checks on search and sign-in routes.",
           "Yuviz: Building on the voice AI stack — real-time STT → LLM (tool-calling/RAG/transfer) → TTS over SIP and browser testing.",
           "Dograh: Contributing to the self-hosted open-source voice agent platform (Vapi/Retell alternative) with workflow builder, telephony, and MCP.",
         ],

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import "@/public/css/TerminalComp.css";
 import type { BlogInitialPost } from "@/components/BlogTerminalPage.types";
@@ -258,12 +258,31 @@ const HELP_ITEMS: HelpItem[] = [
   { type: "command", command: "sl", description: "Steam locomotive (for ls typos)." },
 ];
 
-const WELCOME_LINES: string[] = [
-  "Hi, I'm Anup Pradhan. I build backends, voice AI and open-source products.",
-  "This whole portfolio is a terminal, so feel free to poke around.",
-  "Start with 'cd projects', or type 'help' to see everything.",
-  "Got a question? Ask: ai what are you working on?",
+type WelcomeLine = string | { before: string; label: string; href: string; after: string };
+
+const WELCOME_LINES: WelcomeLine[] = [
+  "Hi, I'm Anup Pradhan, a software engineer with 1 year of experience.",
+  { before: "Co-founder of ", label: "OpenPing", href: "https://openping.in", after: " · 50+ open-source contributions." },
+  "Type 'help' to explore, or ask: ai what are you working on?",
 ];
+
+const WelcomeLinkLine: React.FC<Exclude<WelcomeLine, string>> = ({ before, label, href, after }) => {
+  const [typed, setTyped] = useState(false);
+  const onTyped = useCallback(() => setTyped(true), []);
+  return (
+    <>
+      <TypewriterText text={before} speed={20} onComplete={onTyped} />
+      {typed && (
+        <>
+          <a href={href} target="_blank" rel="noopener noreferrer" className="pane-link">
+            {label}
+          </a>
+          <TypewriterText text={after} speed={20} />
+        </>
+      )}
+    </>
+  );
+};
 
 // Tab completion: full-line completions (for backward compatibility)
 const TAB_COMPLETIONS: string[] = [
@@ -544,7 +563,7 @@ const Help: React.FC = () => {
 };
 
 const Welcome: React.FC = () => {
-  const [displayedLines, setDisplayedLines] = useState<string[]>([]);
+  const [displayedLines, setDisplayedLines] = useState<WelcomeLine[]>([]);
   const [currentLine, setCurrentLine] = useState<number>(0);
 
   useEffect(() => {
@@ -561,7 +580,11 @@ const Welcome: React.FC = () => {
     <div role="region" aria-label="Welcome message">
       {displayedLines.map((line, i) => (
         <OutputLine key={i}>
-          <TypewriterText text={line} speed={20} />
+          {typeof line === "string" ? (
+            <TypewriterText text={line} speed={20} />
+          ) : (
+            <WelcomeLinkLine {...line} />
+          )}
         </OutputLine>
       ))}
     </div>

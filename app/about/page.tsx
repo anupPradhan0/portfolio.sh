@@ -133,13 +133,10 @@ const structuredData = {
   mainEntityOfPage: "https://www.anuppradhan.in/about",
   image: "https://www.anuppradhan.in/images/logo.jpg",
   email: "mailto:anuppradhan929@gmail.com",
-  jobTitle: "SDE-1",
+  jobTitle: "Software Engineer",
   description:
-    "SDE-1 at Crunchy Media Pvt Ltd working on AI-powered calling software with WebRTC and SIP. Backend-focused full-stack engineer from Bhubaneswar, India; also a part-time Full Stack / WordPress developer at Prominds Digital. Currently pursuing BCA at Amity University.",
-  worksFor: [
-    { "@type": "Organization", name: "Crunchy Media Pvt Ltd" },
-    { "@type": "Organization", name: "Prominds Digital" },
-  ],
+    "Backend-focused software engineer from Bhubaneswar, India. Co-founder of OpenPing, a WhatsApp messaging platform, and open-source contributor to PipesHub, Yuviz, and Dograh with 50+ contributions. Previously SDE-1 at Crunchy Media Pvt Ltd (AI voice calling, WebRTC, SIP) and developer at Prominds Digital. Pursuing BCA at Amity University.",
+  worksFor: { "@type": "Organization", name: "OpenPing", url: "https://openping.in" },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Bhubaneswar",

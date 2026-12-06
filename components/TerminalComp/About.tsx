@@ -22,7 +22,7 @@ const EDUCATION = [
   },
 ];
 
-const OPENPING_TAGS = ["Broadcasts", "Shared inbox", "Contacts", "Templates", "Open source"];
+const OPENPING_TAGS = ["Broadcasts", "Shared inbox", "Contacts", "Templates", "Open source soon"];
 
 const About: React.FC = () => (
   <div className="pane">
@@ -57,18 +57,18 @@ const About: React.FC = () => (
       <h3 className="pane-subtitle">current focus</h3>
 
       <div>
-        <h4 className="pane-item-title">Open-source contributor</h4>
+        <h4 className="pane-item-title">Co-founder &amp; open-source contributor</h4>
         <p>
-          Contributing to{" "}
+          Building{" "}
+          <a href="https://openping.in" target="_blank" rel="noopener noreferrer" className="pane-link">
+            OpenPing
+          </a>
+          , the WhatsApp messaging startup I co-founded, and contributing to{" "}
           <a href="https://pipeshub.com/" target="_blank" rel="noopener noreferrer" className="pane-link">
             PipesHub
           </a>
           , an enterprise context layer for permissioned search, RAG, and agentic
-          workflows, and{" "}
-          <a href="https://openping.in" target="_blank" rel="noopener noreferrer" className="pane-link">
-            OpenPing
-          </a>
-          , a WhatsApp messaging platform.
+          workflows (20+ merged PRs).
         </p>
       </div>
 
@@ -88,7 +88,9 @@ const About: React.FC = () => (
             OpenPing is a WhatsApp messaging platform built on the official Meta
             WhatsApp Business Cloud API, providing businesses with a centralized
             dashboard to manage contacts, message templates, and automated
-            WhatsApp communication.
+            WhatsApp communication. Live now with{" "}
+            <strong className="pane-strong">3 clients</strong>, and we&apos;re
+            onboarding more.
           </p>
           <div className="pane-tags">
             {OPENPING_TAGS.map((tag) => (
@@ -97,6 +99,14 @@ const About: React.FC = () => (
               </span>
             ))}
           </div>
+          <nav className="flex gap-4" aria-label="OpenPing links">
+            <a href="https://openping.in" target="_blank" rel="noopener noreferrer" className="pane-link">
+              openping.in ↗
+            </a>
+            <a href="https://github.com/Ruki111/OpenPing" target="_blank" rel="noopener noreferrer" className="pane-link">
+              source ↗
+            </a>
+          </nav>
         </div>
       </div>
     </section>
