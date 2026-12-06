@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import { SITE_URL } from "@/lib/seo-config";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,12 +25,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_BASE_URL ||
-    (process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "https://www.anuppradhan.in")
-  ),
+  // VERCEL_URL is the per-deployment *.vercel.app host, which would leak into OG/canonical URLs.
+  metadataBase: new URL(SITE_URL),
   icons: {
     icon: "/images/logo.jpg",
     apple: "/images/logo.jpg",
@@ -133,7 +130,6 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="Anup Dev" />
         <link rel="icon" href="/images/logo.jpg" />
         <link rel="manifest" href="/manifest.json" />
-        <link rel="canonical" href="https://www.anuppradhan.in" />
         <link
           rel="alternate"
           type="text/plain"
