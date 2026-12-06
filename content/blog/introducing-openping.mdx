@@ -1,0 +1,84 @@
+---
+title: "Introducing OpenPing: WhatsApp Today, Every Customer Channel Tomorrow"
+date: "2026-12-07"
+excerpt: "OpenPing is a WhatsApp messaging platform built on the official Meta Cloud API, with campaigns, CRM, automation, and a shared inbox. It's live with 3 clients. Here's what two part-time co-founders built in three months, and what's next: Instagram, LinkedIn, SMS, RCS, and AI calling."
+keywords: ["OpenPing", "WhatsApp Business Cloud API platform", "WhatsApp marketing platform India", "WhatsApp CRM", "WhatsApp shared inbox", "WhatsApp campaign tool", "WhatsApp automation chatbot", "omnichannel messaging platform", "AI calling platform", "startup building in public"]
+tags: ["openping", "startup", "whatsapp", "building-in-public", "saas", "ai-calling", "personal", "india"]
+---
+
+For the last two to three months, my friend Siddhant Ota and I have been building something together on the side. It's called [OpenPing](https://openping.in), and it's live with **three clients** today. It's finally at a point where I want to talk about it properly.
+
+This is the introduction post: what OpenPing is, what we've built so far, how the code is organized, and where we're taking it next.
+
+## What is OpenPing?
+
+OpenPing is a WhatsApp messaging platform built on the **official Meta WhatsApp Business Cloud API**. It gives businesses one dashboard to manage their contacts, message templates, and automated WhatsApp communication.
+
+The problem is simple. For a lot of businesses, especially in India, WhatsApp *is* the customer channel. Leads come in there, support happens there, offers go out there. But most teams run it from one phone, or a pile of personal numbers, or a third-party tool that's either too expensive or quietly breaking Meta's rules.
+
+We wanted something that's:
+
+- **Official.** Built on Meta's Cloud API, not on scraping WhatsApp Web and hoping your number doesn't get banned.
+- **Shared.** A whole team works from one inbox, not one person's phone.
+- **Automated.** The repetitive parts run on their own.
+
+## What we've built so far
+
+The WhatsApp side is almost done. Right now OpenPing has:
+
+- **Campaigns.** Send approved template messages to a list or segment of contacts.
+- **Retarget campaigns.** Follow up with people based on what happened last time: who read it, who replied, who didn't.
+- **CRM.** Contacts, tags, segments, and history in one place, so you know who you're talking to.
+- **Automation.** Chatbot-style flows and workflows: auto-replies, keyword triggers, and multi-step conversations that run without someone sitting at the screen.
+- **Shared inbox.** Every conversation in one place, for the whole team.
+- **Templates.** Create and manage Meta-approved message templates from the dashboard.
+
+And it's live. OpenPing has **three clients** using it today, and we're onboarding more. That part still feels a little unreal. Real businesses are sending real messages through something we built in our spare time.
+
+## Two people, part time
+
+OpenPing is just two of us: **Siddhant Ota** and me.
+
+Neither of us is on it full time. I'm splitting my time between OpenPing, open-source work, and everything else. Siddhant is giving it what time he can as well. So this isn't a funded team with a roadmap deck. It's two people who keep showing up after everything else is done.
+
+That's also why the scope has been strict. Every feature on that list above exists because a client needed it or was about to. We haven't had time to build things nobody asked for.
+
+## How the code is organized
+
+OpenPing currently lives across **five repositories**:
+
+| Repository | What it is |
+| --- | --- |
+| `OpenPing` | The core platform: dashboard, campaigns, CRM, inbox, automation |
+| `OpenPing-ee` | The enterprise edition, with features for larger teams |
+| `OpenPing-Website` | The marketing site at openping.in |
+| `whatsApp-sdk` | Our own Python SDK for the WhatsApp Cloud API |
+| `instagram-sdk` | Groundwork for the Instagram channel (more on that below) |
+
+Splitting out the SDKs was deliberate. Each channel gets its own small, focused client library, and the platform stays a layer above them. When we add a new channel, the platform shouldn't have to care which one a message came from.
+
+## Open source, once it's proven
+
+OpenPing will be open source, just not yet. The core platform is private for now. We want it to prove itself with real businesses first, so that when we share it, there's something solid behind it.
+
+The plan: once we're at around five to seven clients, we'll publish the core `OpenPing` platform as open source for the community. The enterprise edition, `OpenPing-ee`, will stay commercial. That's how we keep the lights on while the core stays free for anyone to self-host, read, and improve.
+
+## What's next: more than WhatsApp
+
+OpenPing is a WhatsApp platform today, but that's not where it ends. The plan is for it to become the place a business talks to its customers, whatever the channel is. Next up:
+
+- **Instagram automation.** DMs, comment replies, and story replies, in the same inbox and the same flows. The SDK work has already started.
+- **LinkedIn.** For B2B outreach and conversations.
+- **SMS.** Still the fallback that reaches everyone.
+- **RCS.** Rich messaging on Android: images, buttons, and verified business senders, right in the default messaging app.
+- **AI calling.** This one is personal. I've spent real time building AI voice calling systems with FreeSWITCH, WebRTC, and real-time STT → LLM → TTS pipelines. Bringing that into OpenPing means a business can go from a WhatsApp message to an AI phone call in the same workflow.
+
+To get there we're building **connectors**, so each channel plugs into the same contacts, inbox, and automation instead of becoming its own separate product. On top of that, we want to add **AI agents**: agents that can actually handle conversations, qualify leads, and hand off to a human when they should.
+
+That's the ambitious version. We'll see how much of it two part-time people can ship, but the foundation is there, and that was the hard part.
+
+## Try it, or talk to us
+
+If you run a business that lives on WhatsApp, or you know one that does, take a look at [openping.in](https://openping.in). We're onboarding new clients now, and since it's just the two of us, you'll be talking directly to the people who build it.
+
+And if you have opinions about which channel we should do first, I'd genuinely like to hear them.
