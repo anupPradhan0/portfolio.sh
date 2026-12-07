@@ -13,7 +13,7 @@ He is exploring AI/ML and contributes to open-source software.
 
 ## Startup: OpenPing
 
-Anup and his friend Siddhant Ota co-founded the startup OpenPing together
+Anup and a friend co-founded the startup OpenPing together
 (https://openping.in). OpenPing is a WhatsApp
 messaging platform built on the official Meta WhatsApp Business Cloud API.
 It gives businesses one dashboard for contacts, message templates, broadcasts,
